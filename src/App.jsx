@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import AppArticle from './components/AppArticle'
+import 'bootstrap/dist/css/bootstrap.min.css';
 const originalArticles = [
   'Come fare la carbonara',
   'Come fare la amatriciana',
@@ -20,13 +21,13 @@ function App() {
   console.log(handleSubmit);
 return (
     <>
-      <div>
+      <div className='container-md d-flex justify-content-center flex-column  min-vh-100 align-items-center border border-secondary'>
      {
       articles.map( (article, i) => <AppArticle key={i} title={article} />)
      }
-     <form onSubmit={handleSubmit}>
+     <form onSubmit={handleSubmit} >
      <input type="text" value={newPost} onChange={(e) => setNewPost(e.target.value)} />
-     <input type="submit" value="aggiungi nuovo post" />
+     <input type="submit" value="Aggiungi nuovo articolo" className='bg-success border-0 p-2 mb-3 rounded ms-2'/>
 
      </form>
       </div>
